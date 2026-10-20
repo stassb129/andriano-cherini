@@ -166,21 +166,30 @@
 }
 
 .chapterYear {
-  position: absolute;
-  top: -3.2rem;
-  right: 0;
+  // Mobile: in the flow so the year never overlaps text or gets clipped.
+  position: relative;
   z-index: 0;
+  justify-self: end;
+  max-width: 100%;
+  overflow: hidden;
   font-family: v.$font-display;
   font-weight: 300;
-  font-size: clamp(5rem, 13vw, 14rem);
-  line-height: 0.8;
+  font-size: clamp(3.25rem, 16vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
   color: transparent;
   -webkit-text-stroke: 1px v.$brass-dim;
+  paint-order: stroke fill;
   pointer-events: none;
 
   @include m.respond-to(laptop) {
+    position: absolute;
     top: -8vh;
     right: -2vw;
+    justify-self: auto;
+    overflow: visible;
+    font-size: clamp(5rem, 13vw, 14rem);
+    line-height: 0.8;
   }
 }
 
