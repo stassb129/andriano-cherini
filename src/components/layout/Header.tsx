@@ -8,8 +8,7 @@ import { gsap } from "@/lib/gsap";
 import { lockScroll } from "@/lib/scroll";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { useTheme } from "@/i18n/ThemeProvider";
-import type { Locale } from "@/i18n/dictionaries";
-import { localizePath, stripLocale } from "@/i18n/config";
+import { LOCALES, localizePath, stripLocale } from "@/i18n/config";
 import { TLink } from "./Transition";
 import styles from "./layout.module.scss";
 
@@ -101,8 +100,8 @@ export default function Header() {
         </TLink>
 
         <div className={styles.navRight}>
-          <div className={styles.lang} role="group" aria-label="Language">
-            {(["en", "ru"] as Locale[]).map((l, i) => (
+          {LOCALES.length > 1 && <div className={styles.lang} role="group" aria-label="Language">
+            {LOCALES.map((l, i) => (
               <span key={l} style={{ display: "contents" }}>
                 {i > 0 && <span aria-hidden="true">/</span>}
                 <Link
@@ -121,7 +120,7 @@ export default function Header() {
                 </Link>
               </span>
             ))}
-          </div>
+          </div>}
           <button
             type="button"
             className={styles.themeBtn}

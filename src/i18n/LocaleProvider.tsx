@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { dictionaries, type Dictionary, type Locale } from "./dictionaries";
-import { localizePath } from "./config";
+import { isLocale, localizePath } from "./config";
 
 const STORAGE_KEY = "ac-locale";
 
@@ -31,7 +31,7 @@ export function LocaleProvider({ locale, children }: { locale: Locale; children:
 
   const setLocale = useCallback(
     (l: Locale) => {
-      if (l === locale) return;
+      if (!isLocale(l) || l === locale) return;
       const target = localizePath(pathname || "/", l) + window.location.search + window.location.hash;
       router.push(target, { scroll: false });
     },
